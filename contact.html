@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – Zarzis Aluminium</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">ZARZIS <span>ALUMINIUM</span><small lang="ar" dir="rtl">جرجيس <span>للألمنيوم</span></small></div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Contactez-nous</h2>
+    <div class="contact-box">
+      <p><strong>Adresse :</strong><br>4.5 km Route touristique, Souihel, Zarzis 4173, Tunisie</p>
+      <p><strong>Téléphone :</strong><br><a href="tel:+21698431357">98 431 357</a></p>
+      <p><strong>Email :</strong><br><a href="mailto:zarzis.aluminuim@gmail.com">zarzis.aluminuim@gmail.com</a></p>
+      <div class="contact-actions">
+        <a class="btn" href="tel:+21698431357">Appeler</a>
+        <a class="btn" href="mailto:zarzis.aluminuim@gmail.com">Email</a>
+        <a class="btn" href="https://wa.me/21698431357">WhatsApp</a>
+      </div>
+    </div>
+    <div class="map-box">
+      <div class="map-zoom">
+        <button type="button" id="zoom-in" aria-label="Zoom avant">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom arrière">&minus;</button>
+      </div>
+      <iframe
+        id="map-frame"
+        title="Localisation de Zarzis Aluminium – 4.5 km Route touristique, Souihel, Zarzis"
+        src="https://www.google.com/maps?q=Zarzis+Aluminium,+4.5+km+Route+touristique,+Souihel,+Zarzis+4173,+Tunisie&z=17&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <footer>
+    &copy; Zarzis Aluminium – Zarzis Souihel – Tél : 98 431 357
+  </footer>
+  <script>
+    (function () {
+      var f = document.getElementById("map-frame");
+      var z = 17;
+      var busy = false;
+      function set(n) {
+        n = Math.max(3, Math.min(21, n));
+        if (n === z || busy) return;
+        busy = true;
+        var dir = n > z ? 1 : -1;
+        z = n;
+        f.style.transition = "transform .35s ease";
+        f.style.transform = "scale(" + (dir > 0 ? 1.6 : 0.7) + ")";
+        var u = new URL(f.src);
+        u.searchParams.set("z", z);
+        var next = document.createElement("iframe");
+        next.className = f.className;
+        next.title = f.title;
+        next.style.cssText = "position:absolute;inset:0;opacity:0;transition:opacity .3s ease";
+        next.onload = function () {
+          next.style.opacity = "1";
+          setTimeout(function () {
+            f.remove();
+            next.style.cssText = "";
+            next.id = "map-frame";
+            f = next;
+            busy = false;
+          }, 320);
+        };
+        next.src = u.toString();
+        f.parentNode.appendChild(next);
+      }
+      document.getElementById("zoom-in").onclick = function () { set(z + 1); };
+      document.getElementById("zoom-out").onclick = function () { set(z - 1); };
+    })();
+  </script>
+</body>
+</html>

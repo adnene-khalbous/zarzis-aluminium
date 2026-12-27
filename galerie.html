@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galerie – Zarzis Aluminium</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">ZARZIS <span>ALUMINIUM</span><small lang="ar" dir="rtl">جرجيس <span>للألمنيوم</span></small></div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="galerie.html" class="active">Galerie</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Nos réalisations</h2>
+    <!-- Pour ajouter une photo : mettez-la dans le dossier "images" puis remplacez
+         un bloc <div class="placeholder"> par <img src="images/nom-photo.jpg" alt="Description"> -->
+    <div class="gallery">
+      <figure class="slider">
+        <div class="slides">
+          <img src="images/fenetre-coulissante.jpg" alt="Fenêtre coulissante en aluminium avec volet roulant">
+          <img src="images/fenetre-2.jpg" alt="Fenêtres battantes oscillo-battantes en aluminium avec volet roulant">
+        </div>
+        <button class="slider-btn prev" type="button" aria-label="Photo précédente">&#10094;</button>
+        <button class="slider-btn next" type="button" aria-label="Photo suivante">&#10095;</button>
+        <figcaption>Fenêtre</figcaption>
+      </figure>
+      <figure class="slider">
+        <div class="slides">
+          <img src="images/porte-entree-1.jpg" alt="Porte d'entrée en aluminium gris anthracite avec vitrage vertical">
+          <img src="images/porte-entree-2.jpeg" alt="Porte d'entrée en aluminium beige avec poignée et inserts noirs">
+        </div>
+        <button class="slider-btn prev" type="button" aria-label="Photo précédente">&#10094;</button>
+        <button class="slider-btn next" type="button" aria-label="Photo suivante">&#10095;</button>
+        <figcaption>Porte d'entrée</figcaption>
+      </figure>
+      <figure><img src="images/volet-roulant.png" alt="Volet roulant en aluminium gris anthracite"><figcaption>Volet roulant</figcaption></figure>
+      <figure class="slider">
+        <div class="slides">
+          <img src="images/garde-corps.jpg" alt="Garde-corps en inox sur un escalier intérieur">
+          <img src="images/garde-corps-2.jpg" alt="Garde-corps en verre sur un escalier intérieur">
+          <img src="images/garde-corps-3.jpg" alt="Garde-corps en inox et balustres transparents sur un escalier en marbre">
+        </div>
+        <button class="slider-btn prev" type="button" aria-label="Photo précédente">&#10094;</button>
+        <button class="slider-btn next" type="button" aria-label="Photo suivante">&#10095;</button>
+        <figcaption>Garde-corps</figcaption>
+      </figure>
+      <figure class="slider">
+        <div class="slides">
+          <img src="images/portail-automatique.jpg" alt="Portail automatique en aluminium aspect bois">
+          <img src="images/portail-automatique-2.jpg" alt="Portail automatique blanc en aluminium avec portillon">
+        </div>
+        <button class="slider-btn prev" type="button" aria-label="Photo précédente">&#10094;</button>
+        <button class="slider-btn next" type="button" aria-label="Photo suivante">&#10095;</button>
+        <figcaption>Portail automatique</figcaption>
+      </figure>
+      <figure class="slider">
+        <div class="slides">
+          <img src="images/autres-travaux-1.jpg" alt="Placard en aluminium blanc avec porte miroir">
+          <img src="images/autres-travaux-2.jpg" alt="Cabine de douche en aluminium et verre décoré">
+        </div>
+        <button class="slider-btn prev" type="button" aria-label="Photo précédente">&#10094;</button>
+        <button class="slider-btn next" type="button" aria-label="Photo suivante">&#10095;</button>
+        <figcaption>Autres travaux</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer>
+    &copy; Zarzis Aluminium – Zarzis Souihel – Tél : 98 431 357
+  </footer>
+
+  <script>
+    document.querySelectorAll('.slider').forEach(function (slider) {
+      var imgs = slider.querySelectorAll('.slides img');
+      var current = 0;
+      function show(i) {
+        imgs[current].classList.remove('active');
+        current = (i + imgs.length) % imgs.length;
+        imgs[current].classList.add('active');
+      }
+      imgs[0].classList.add('active');
+      slider.querySelector('.prev').addEventListener('click', function () { show(current - 1); });
+      slider.querySelector('.next').addEventListener('click', function () { show(current + 1); });
+    });
+
+    /* Bouton "voir la photo entière" + visionneuse plein écran */
+    (function () {
+      var box = document.createElement('div');
+      box.className = 'lightbox';
+      box.innerHTML = '<button type="button" class="lb-close" aria-label="Fermer">&times;</button>' +
+        '<button type="button" class="lb-nav lb-prev" aria-label="Photo précédente">&#10094;</button>' +
+        '<img alt="">' +
+        '<button type="button" class="lb-nav lb-next" aria-label="Photo suivante">&#10095;</button>';
+      document.body.appendChild(box);
+      var big = box.querySelector('img'), list = [], idx = 0;
+      function render() {
+        big.src = list[idx].src;
+        big.alt = list[idx].alt;
+        box.classList.toggle('single', list.length < 2);
+      }
+      function close() { box.classList.remove('open'); }
+      box.querySelector('.lb-close').onclick = close;
+      box.querySelector('.lb-prev').onclick = function (e) { e.stopPropagation(); idx = (idx - 1 + list.length) % list.length; render(); };
+      box.querySelector('.lb-next').onclick = function (e) { e.stopPropagation(); idx = (idx + 1) % list.length; render(); };
+      box.addEventListener('click', function (e) { if (e.target === box) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (!box.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft' && list.length > 1) box.querySelector('.lb-prev').click();
+        if (e.key === 'ArrowRight' && list.length > 1) box.querySelector('.lb-next').click();
+      });
+      document.querySelectorAll('.gallery figure').forEach(function (fig) {
+        var imgs = Array.prototype.slice.call(fig.querySelectorAll('img'));
+        if (!imgs.length) return;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'expand-btn';
+        b.setAttribute('aria-label', 'Voir la photo entière');
+        b.title = 'Voir la photo entière';
+        b.innerHTML = '&#x26F6;';
+        b.onclick = function () {
+          list = imgs;
+          idx = Math.max(0, imgs.findIndex(function (i) { return i.classList.contains('active'); }));
+          render();
+          box.classList.add('open');
+        };
+        fig.appendChild(b);
+      });
+    })();
+  </script>
+</body>
+</html>
